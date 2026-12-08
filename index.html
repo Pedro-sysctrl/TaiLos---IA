@@ -1,0 +1,3209 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#02050b">
+<title>TaiLos V7.1</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --bg:#02050b;
+    --panel:#07101c;
+    --panel2:#0b1725;
+    --cyan:#00eaff;
+    --blue:#527cff;
+    --green:#55ffb0;
+    --yellow:#ffd75a;
+    --red:#ff5478;
+    --purple:#a875ff;
+    --text:#edfaff;
+    --muted:#718795;
+    --line:rgba(0,234,255,.14);
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    background:
+        radial-gradient(circle at 50% -10%,rgba(0,234,255,.17),transparent 35%),
+        radial-gradient(circle at 100% 100%,rgba(82,124,255,.13),transparent 40%),
+        var(--bg);
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(0,234,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,234,255,.035) 1px,transparent 1px);
+    background-size:32px 32px;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    width:100%;
+    max-width:850px;
+    height:100vh;
+    margin:auto;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+
+header{
+    height:65px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 14px;
+    border-bottom:1px solid var(--line);
+    background:rgba(2,5,11,.82);
+    backdrop-filter:blur(20px);
+    z-index:10;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--cyan);
+    border-radius:12px;
+    color:var(--cyan);
+    font-weight:bold;
+    box-shadow:
+        0 0 20px rgba(0,234,255,.2),
+        inset 0 0 15px rgba(0,234,255,.08);
+}
+
+.brand strong{
+    display:block;
+    font-size:16px;
+    letter-spacing:3px;
+}
+
+.brand small{
+    display:block;
+    margin-top:3px;
+    color:var(--muted);
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.headerRight{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    color:var(--green);
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 9px var(--green);
+}
+
+.icon{
+    width:38px;
+    height:38px;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:#07111e;
+    color:white;
+    font-size:17px;
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    overflow-y:auto;
+    scrollbar-width:none;
+    padding:13px 14px 145px;
+}
+
+.main::-webkit-scrollbar{
+    display:none;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:6px;
+}
+
+.stat{
+    padding:8px 2px;
+    text-align:center;
+    border:1px solid var(--line);
+    background:rgba(7,15,27,.72);
+    border-radius:11px;
+}
+
+.stat strong{
+    display:block;
+    font-size:12px;
+}
+
+.stat span{
+    display:block;
+    margin-top:3px;
+    color:var(--muted);
+    font-size:7px;
+    text-transform:uppercase;
+}
+
+/* CORE */
+
+.coreArea{
+    height:270px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.orb{
+    width:180px;
+    height:180px;
+    position:relative;
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+}
+
+.core{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle at 30% 25%,
+        white,
+        var(--cyan) 13%,
+        var(--blue) 45%,
+        #021126 80%);
+    box-shadow:
+        0 0 25px var(--cyan),
+        0 0 80px rgba(0,234,255,.4),
+        inset 0 0 18px white;
+}
+
+.ring{
+    position:absolute;
+    inset:10px;
+    border-radius:50%;
+    border:1px solid rgba(0,234,255,.42);
+    border-left-color:transparent;
+    animation:spin 7s linear infinite;
+}
+
+.r2{
+    inset:28px;
+    border-color:rgba(82,124,255,.55);
+    border-right-color:transparent;
+    animation-duration:4s;
+    animation-direction:reverse;
+}
+
+.r3{
+    inset:0;
+    border:1px dashed rgba(0,234,255,.16);
+    animation-duration:15s;
+}
+
+.r4{
+    inset:43px;
+    border:1px solid rgba(85,255,176,.25);
+    animation-duration:3s;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+.listening .core{
+    animation:listening 1s infinite;
+}
+
+.processing .core{
+    animation:processing .4s infinite alternate;
+}
+
+.speaking .core{
+    animation:speaking .18s infinite alternate;
+}
+
+.learning .core{
+    animation:learning .8s infinite;
+}
+
+@keyframes listening{
+    50%{
+        transform:scale(1.22);
+        box-shadow:
+            0 0 40px var(--cyan),
+            0 0 110px rgba(0,234,255,.7);
+    }
+}
+
+@keyframes processing{
+    to{
+        transform:scale(1.12) rotate(10deg);
+    }
+}
+
+@keyframes speaking{
+    to{transform:scale(1.12);}
+}
+
+@keyframes learning{
+    50%{
+        transform:scale(1.2);
+        filter:hue-rotate(55deg);
+    }
+}
+
+.state{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.substate{
+    margin-top:5px;
+    color:#8298a5;
+    font-size:9px;
+}
+
+/* CHAT */
+
+.chat{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.msg{
+    max-width:94%;
+    padding:11px 13px;
+    border-radius:15px;
+    font-size:13px;
+    line-height:1.5;
+    animation:appear .2s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(6px);
+    }
+}
+
+.msg.ai{
+    align-self:flex-start;
+    background:rgba(7,13,24,.94);
+    border:1px solid var(--line);
+}
+
+.msg.user{
+    align-self:flex-end;
+    background:rgba(6,43,61,.88);
+    border:1px solid rgba(0,234,255,.12);
+}
+
+.label{
+    display:block;
+    margin-bottom:4px;
+    color:var(--cyan);
+    font-size:8px;
+    letter-spacing:1px;
+}
+
+.badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:4px 7px;
+    border-radius:20px;
+    color:var(--green);
+    border:1px solid rgba(80,255,174,.2);
+    background:rgba(80,255,174,.05);
+    font-size:7px;
+}
+
+.reason{
+    margin-top:9px;
+    padding:8px;
+    border-left:2px solid var(--cyan);
+    background:rgba(0,234,255,.035);
+    color:#9bb0bb;
+    font-size:9px;
+}
+
+.choice{
+    margin-top:9px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.choice button{
+    padding:7px 9px;
+    border:1px solid rgba(0,234,255,.2);
+    border-radius:9px;
+    background:rgba(0,234,255,.04);
+    color:#bdebf2;
+    font-size:9px;
+}
+
+.tool{
+    margin-top:8px;
+    padding:9px;
+    border:1px solid rgba(82,124,255,.2);
+    background:rgba(82,124,255,.05);
+    border-radius:9px;
+}
+
+.tool strong{
+    display:block;
+    color:#91a8ff;
+    font-size:8px;
+}
+
+.tool span{
+    display:block;
+    margin-top:3px;
+    color:#91a5b1;
+    font-size:8px;
+}
+
+/* QUICK */
+
+.quick{
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    margin-top:12px;
+    scrollbar-width:none;
+}
+
+.quick::-webkit-scrollbar{
+    display:none;
+}
+
+.quick button{
+    flex-shrink:0;
+    padding:8px 11px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:#07101c;
+    color:#a9bec9;
+    font-size:9px;
+}
+
+/* CONTROLS */
+
+.controls{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:20;
+    padding:13px 14px 20px;
+    background:linear-gradient(
+        transparent,
+        rgba(2,5,11,.99) 30%
+    );
+}
+
+.inputRow{
+    display:flex;
+    gap:7px;
+}
+
+.input{
+    flex:1;
+    min-width:0;
+    height:51px;
+    padding:0 14px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    outline:none;
+    background:rgba(7,15,27,.97);
+    color:white;
+    font-size:13px;
+}
+
+.input:focus{
+    border-color:rgba(0,234,255,.5);
+}
+
+.btn{
+    width:51px;
+    height:51px;
+    border-radius:16px;
+}
+
+.mic{
+    border:1px solid rgba(0,234,255,.35);
+    background:rgba(0,234,255,.05);
+    color:var(--cyan);
+    font-size:18px;
+}
+
+.mic.active{
+    color:var(--red);
+    border-color:var(--red);
+}
+
+.send{
+    border:0;
+    background:linear-gradient(135deg,#00eaff,#557cff);
+    color:#00141a;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* PANEL */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:40;
+    display:none;
+    background:rgba(0,0,0,.65);
+}
+
+.overlay.open{
+    display:block;
+}
+
+.panel{
+    position:fixed;
+    right:0;
+    top:0;
+    bottom:0;
+    width:min(390px,92vw);
+    z-index:50;
+    padding:19px;
+    overflow-y:auto;
+    background:rgba(3,9,18,.99);
+    border-left:1px solid var(--line);
+    transform:translateX(100%);
+    transition:.25s;
+}
+
+.panel.open{
+    transform:translateX(0);
+}
+
+.panel h2{
+    font-size:19px;
+}
+
+.panel > p{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.section{
+    margin-top:20px;
+}
+
+.sectionTitle{
+    margin-bottom:9px;
+    color:var(--cyan);
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+.field{
+    margin-bottom:10px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:5px;
+    color:#a9bdc7;
+    font-size:9px;
+}
+
+.field input,
+.field select{
+    width:100%;
+    padding:10px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    outline:none;
+    background:#07111e;
+    color:white;
+}
+
+.panelBtn{
+    width:100%;
+    padding:11px;
+    margin-top:7px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:rgba(0,234,255,.04);
+    color:white;
+}
+
+.danger{
+    color:#ff92a8;
+    border-color:rgba(255,83,120,.25);
+}
+
+.item{
+    padding:10px;
+    margin-bottom:6px;
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:9px;
+    background:rgba(255,255,255,.025);
+}
+
+.item strong{
+    display:block;
+    color:var(--cyan);
+    font-size:10px;
+}
+
+.item span{
+    display:block;
+    margin-top:4px;
+    color:#9eb2bd;
+    font-size:9px;
+}
+
+.item small{
+    display:block;
+    margin-top:5px;
+    color:var(--green);
+    font-size:7px;
+}
+
+.apiBox{
+    padding:10px;
+    border:1px solid rgba(167,117,255,.22);
+    background:rgba(167,117,255,.04);
+    border-radius:10px;
+}
+
+.apiBox p{
+    margin-bottom:8px;
+    color:#a9b9c4;
+    font-size:8px;
+    line-height:1.4;
+}
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:85px;
+    z-index:100;
+    transform:translate(-50%,15px);
+    padding:10px 13px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#071321;
+    color:white;
+    font-size:9px;
+    opacity:0;
+    pointer-events:none;
+    transition:.25s;
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+@media(max-width:430px){
+    .stats{
+        grid-template-columns:repeat(5,1fr);
+    }
+
+    .stat span{
+        font-size:6px;
+    }
+
+    .coreArea{
+        height:240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+    <div class="brand">
+
+        <div class="logo">T</div>
+
+        <div>
+            <strong>TAILOS</strong>
+            <small>PERSONAL AI AGENT • V7.1</small>
+        </div>
+
+    </div>
+
+    <div class="headerRight">
+
+        <div class="status">
+            <span class="dot"></span>
+            ONLINE
+        </div>
+
+        <button class="icon" id="settingsBtn">⚙</button>
+
+    </div>
+
+</header>
+
+<main class="main" id="main">
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong id="conceptCount">0</strong>
+            <span>conceitos</span>
+        </div>
+
+        <div class="stat">
+            <strong id="memoryCount">0</strong>
+            <span>memórias</span>
+        </div>
+
+        <div class="stat">
+            <strong id="commandCount">0</strong>
+            <span>comandos</span>
+        </div>
+
+        <div class="stat">
+            <strong id="correctionCount">0</strong>
+            <span>correções</span>
+        </div>
+
+        <div class="stat">
+            <strong id="interactionCount">0</strong>
+            <span>interações</span>
+        </div>
+
+    </div>
+
+    <section class="coreArea">
+
+        <div class="orb" id="orb">
+
+            <div class="ring"></div>
+            <div class="ring r2"></div>
+            <div class="ring r3"></div>
+            <div class="ring r4"></div>
+
+            <div class="core"></div>
+
+        </div>
+
+        <div class="state" id="state">
+            aguardando
+        </div>
+
+        <div class="substate" id="substate">
+            escreva ou toque no núcleo para falar
+        </div>
+
+    </section>
+
+    <section class="chat" id="chat"></section>
+
+    <div class="quick">
+
+        <button onclick="process('O que você sabe?')">
+            🧠 Conhecimento
+        </button>
+
+        <button onclick="process('O que você lembra?')">
+            💾 Memória
+        </button>
+
+        <button onclick="process('O que você pode fazer?')">
+            🧰 Ferramentas
+        </button>
+
+        <button onclick="process('Quem é você?')">
+            🤖 Quem é você?
+        </button>
+
+    </div>
+
+</main>
+
+<div class="controls">
+
+    <div class="inputRow">
+
+        <input
+            class="input"
+            id="input"
+            autocomplete="off"
+            placeholder="Fale com o TaiLos..."
+        >
+
+        <button class="btn mic" id="mic">
+            🎙️
+        </button>
+
+        <button class="btn send" id="send">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="panel" id="panel">
+
+    <h2>🧠 Núcleo TaiLos</h2>
+
+    <p>Memória contextual V7.1</p>
+
+    <div class="section">
+
+        <div class="sectionTitle">
+            IDENTIDADE
+        </div>
+
+        <div class="field">
+
+            <label>Seu nome</label>
+
+            <input id="userName" placeholder="Seu nome">
+
+        </div>
+
+        <div class="field">
+
+            <label>Velocidade da voz</label>
+
+            <select id="voiceRate">
+
+                <option value="0.8">Lenta</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.15">Rápida</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <div class="sectionTitle">
+            CÉREBRO
+        </div>
+
+        <button class="panelBtn" onclick="showKnowledge()">
+            📚 Conhecimentos
+        </button>
+
+        <button class="panelBtn" onclick="showMemories()">
+            💾 Memórias
+        </button>
+
+        <button class="panelBtn" onclick="showCorrections()">
+            🔄 Correções
+        </button>
+
+    </div>
+
+    <div class="section">
+
+        <div class="sectionTitle">
+            VOZ
+        </div>
+
+        <button class="panelBtn" onclick="testVoice()">
+            🔊 Testar voz
+        </button>
+
+        <button class="panelBtn" onclick="voiceInfo()">
+            🎙️ Diagnóstico do microfone
+        </button>
+
+    </div>
+
+    <div class="section">
+
+        <div class="sectionTitle">
+            CÉREBRO PORTÁTIL
+        </div>
+
+        <button class="panelBtn" onclick="exportBrain()">
+            📤 Exportar cérebro
+        </button>
+
+        <button class="panelBtn" onclick="file.click()">
+            📥 Importar cérebro
+        </button>
+
+        <button class="panelBtn danger" onclick="resetBrain()">
+            🗑 Apagar cérebro
+        </button>
+
+    </div>
+
+    <button class="panelBtn" onclick="closePanel()">
+        Fechar
+    </button>
+
+</aside>
+
+<input type="file" id="file" accept=".json" hidden>
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =========================================================
+   TAILOS V7.1
+   MOTOR SIMPLES E ESTÁVEL
+========================================================= */
+
+
+/* =========================================================
+   ELEMENTOS
+========================================================= */
+
+const $ = id => document.getElementById(id);
+
+const main = $("main");
+const chat = $("chat");
+const input = $("input");
+const send = $("send");
+const mic = $("mic");
+const orb = $("orb");
+const state = $("state");
+const substate = $("substate");
+
+const settingsBtn = $("settingsBtn");
+const overlay = $("overlay");
+const panel = $("panel");
+
+const userName = $("userName");
+const voiceRate = $("voiceRate");
+
+const conceptCount = $("conceptCount");
+const memoryCount = $("memoryCount");
+const commandCount = $("commandCount");
+const correctionCount = $("correctionCount");
+const interactionCount = $("interactionCount");
+
+const file = $("file");
+
+
+/* =========================================================
+   STORAGE
+========================================================= */
+
+const BRAIN_KEY = "TAILOS_V71_BRAIN";
+const CONFIG_KEY = "TAILOS_V71_CONFIG";
+
+
+function createBrain(){
+
+    return {
+        concepts:[],
+        memories:[],
+        corrections:[],
+        conversations:[],
+        interactions:0,
+        commands:0
+    };
+
+}
+
+
+function loadJSON(key,fallback){
+
+    try{
+
+        const value =
+            localStorage.getItem(key);
+
+        return value
+            ? JSON.parse(value)
+            : fallback;
+
+    }catch(error){
+
+        console.warn(
+            "TaiLos storage:",
+            error
+        );
+
+        return fallback;
+
+    }
+
+}
+
+
+let brain =
+    loadJSON(
+        BRAIN_KEY,
+        createBrain()
+    );
+
+let config =
+    loadJSON(
+        CONFIG_KEY,
+        {
+            name:"",
+            voiceRate:"1"
+        }
+    );
+
+
+/* =========================================================
+   GARANTIR ESTRUTURA
+========================================================= */
+
+brain.concepts =
+    Array.isArray(brain.concepts)
+        ? brain.concepts
+        : [];
+
+brain.memories =
+    Array.isArray(brain.memories)
+        ? brain.memories
+        : [];
+
+brain.corrections =
+    Array.isArray(brain.corrections)
+        ? brain.corrections
+        : [];
+
+brain.conversations =
+    Array.isArray(brain.conversations)
+        ? brain.conversations
+        : [];
+
+brain.interactions =
+    Number(brain.interactions) || 0;
+
+brain.commands =
+    Number(brain.commands) || 0;
+
+
+function saveBrain(){
+
+    try{
+
+        localStorage.setItem(
+            BRAIN_KEY,
+            JSON.stringify(brain)
+        );
+
+        localStorage.setItem(
+            CONFIG_KEY,
+            JSON.stringify(config)
+        );
+
+    }catch(error){
+
+        console.warn(
+            "Não foi possível salvar:",
+            error
+        );
+
+    }
+
+    updateStats();
+
+}
+
+
+/* =========================================================
+   UTIL
+========================================================= */
+
+function sleep(ms){
+
+    return new Promise(
+        resolve =>
+            setTimeout(
+                resolve,
+                ms
+            )
+    );
+
+}
+
+
+function normalize(text){
+
+    return String(text)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(
+            /[\u0300-\u036f]/g,
+            ""
+        )
+        .replace(
+            /[^\p{L}\p{N}\s]/gu,
+            " "
+        )
+        .replace(
+            /\s+/g,
+            " "
+        )
+        .trim();
+
+}
+
+
+function escapeHTML(text){
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+function updateStats(){
+
+    conceptCount.textContent =
+        brain.concepts.length;
+
+    memoryCount.textContent =
+        brain.memories.length;
+
+    commandCount.textContent =
+        brain.commands;
+
+    correctionCount.textContent =
+        brain.corrections.length;
+
+    interactionCount.textContent =
+        brain.interactions;
+
+}
+
+
+/* =========================================================
+   TEXTO / PALAVRAS
+========================================================= */
+
+const STOPWORDS = new Set([
+
+    "o","a","os","as",
+    "um","uma","uns","umas",
+
+    "de","da","do","das","dos",
+
+    "e","ou",
+
+    "que","qual","quais",
+
+    "é","e",
+
+    "em","no","na","nos","nas",
+
+    "para","por",
+
+    "como",
+
+    "eu","voce","você",
+
+    "me","te","se",
+
+    "isso","isto",
+
+    "sobre",
+
+    "onde","quando",
+
+    "porque","porquê"
+
+]);
+
+
+function words(text){
+
+    return normalize(text)
+        .split(" ")
+        .filter(
+            word =>
+                word.length > 1 &&
+                !STOPWORDS.has(word)
+        );
+
+}
+
+
+/* =========================================================
+   INTENÇÃO
+========================================================= */
+
+function detectIntent(text){
+
+    const t =
+        normalize(text);
+
+    if(
+        /o que e|o que significa|significado de|defina|definicao de/
+            .test(t)
+    )
+        return "definition";
+
+    if(
+        /para que serve|serve para|funcao de|funcao do|funcao da/
+            .test(t)
+    )
+        return "purpose";
+
+    if(
+        /como funciona|funcionamento de/
+            .test(t)
+    )
+        return "how";
+
+    if(
+        /diferenca entre/
+            .test(t)
+    )
+        return "comparison";
+
+    if(
+        /me fale sobre|fale sobre|explique|explica/
+            .test(t)
+    )
+        return "explanation";
+
+    if(
+        /quem e/
+            .test(t)
+    )
+        return "identity";
+
+    return "general";
+
+}
+
+
+/* =========================================================
+   ASSUNTO
+========================================================= */
+
+function extractSubject(text,intent){
+
+    let result =
+        String(text).trim();
+
+    const patterns = {
+
+        definition:[
+            /^o que (?:é|e)\s+(.+?)\??$/i,
+            /^o que significa\s+(.+?)\??$/i,
+            /^significado de\s+(.+?)\??$/i,
+            /^defina\s+(.+?)\??$/i,
+            /^definição de\s+(.+?)\??$/i,
+            /^definicao de\s+(.+?)\??$/i
+        ],
+
+        purpose:[
+            /^para que serve\s+(.+?)\??$/i,
+            /^serve para\s+(.+?)\??$/i,
+            /^qual a função de\s+(.+?)\??$/i,
+            /^qual a funcao de\s+(.+?)\??$/i
+        ],
+
+        how:[
+            /^como funciona\s+(.+?)\??$/i,
+            /^funcionamento de\s+(.+?)\??$/i
+        ],
+
+        explanation:[
+            /^me fale sobre\s+(.+?)\??$/i,
+            /^fale sobre\s+(.+?)\??$/i,
+            /^explique\s+(.+?)\??$/i,
+            /^explica\s+(.+?)\??$/i
+        ],
+
+        identity:[
+            /^quem (?:é|e)\s+(.+?)\??$/i
+        ]
+
+    };
+
+
+    const list =
+        patterns[intent] || [];
+
+
+    for(
+        const pattern of list
+    ){
+
+        const match =
+            result.match(pattern);
+
+        if(match)
+            return match[1].trim();
+
+    }
+
+
+    return result
+        .replace(/\?/g,"")
+        .trim();
+
+}
+
+
+/* =========================================================
+   BUSCA EXATA
+========================================================= */
+
+function exactConcept(term){
+
+    const target =
+        normalize(term);
+
+    return brain.concepts.find(
+        concept =>
+            normalize(
+                concept.term
+            ) === target
+    );
+
+}
+
+
+/* =========================================================
+   BUSCA SEGURA
+========================================================= */
+
+function searchConcept(question){
+
+    const intent =
+        detectIntent(question);
+
+    const subject =
+        extractSubject(
+            question,
+            intent
+        );
+
+
+    /* PRIMEIRO: EXATO */
+
+    const exact =
+        exactConcept(subject);
+
+
+    if(exact){
+
+        return {
+            found:true,
+            exact:true,
+            concept:exact,
+            subject,
+            intent
+        };
+
+    }
+
+
+    /*
+        SEGUNDO: alias exato.
+
+        Ainda não fazemos busca por
+        palavras parecidas.
+    */
+
+    for(
+        const concept of brain.concepts
+    ){
+
+        const aliases =
+            Array.isArray(
+                concept.aliases
+            )
+                ? concept.aliases
+                : [];
+
+        const match =
+            aliases.some(
+                alias =>
+                    normalize(alias) ===
+                    normalize(subject)
+            );
+
+        if(match){
+
+            return {
+                found:true,
+                exact:true,
+                concept,
+                subject,
+                intent
+            };
+
+        }
+
+    }
+
+
+    /*
+        Só aceitamos correspondência de
+        termo inteiro.
+
+        Isso é proposital.
+    */
+
+    return {
+        found:false,
+        exact:false,
+        subject,
+        intent
+    };
+
+}
+
+
+/* =========================================================
+   RESPOSTA
+========================================================= */
+
+function buildAnswer(result){
+
+    const c =
+        result.concept;
+
+    switch(result.intent){
+
+        case "purpose":
+
+            if(c.purpose){
+
+                return `"${c.term}" serve para ${c.purpose}.`;
+
+            }
+
+            return `"${c.term}" significa ${c.meaning}.`;
+
+
+        case "how":
+
+            if(c.how){
+
+                return `${c.term} funciona assim: ${c.how}`;
+
+            }
+
+            return `"${c.term}" significa ${c.meaning}.`;
+
+
+        case "explanation":
+
+            return `${c.term}: ${c.meaning}`;
+
+
+        default:
+
+            return `"${c.term}" significa ${c.meaning}.`;
+
+    }
+
+}
+
+
+/* =========================================================
+   APRENDIZADO
+========================================================= */
+
+let learning = null;
+
+
+function startLearning(question){
+
+    const intent =
+        detectIntent(question);
+
+    const subject =
+        extractSubject(
+            question,
+            intent
+        );
+
+    learning = {
+        question,
+        intent,
+        subject
+    };
+
+}
+
+
+function learnFromUser(text){
+
+    if(!learning)
+        return false;
+
+
+    const meaning =
+        text.trim();
+
+
+    if(!meaning)
+        return false;
+
+
+    const existing =
+        exactConcept(
+            learning.subject
+        );
+
+
+    if(existing){
+
+        existing.meaning =
+            meaning;
+
+        existing.context =
+            learning.question;
+
+        existing.updated =
+            Date.now();
+
+    }else{
+
+        brain.concepts.push({
+
+            id:Date.now(),
+
+            term:
+                learning.subject,
+
+            meaning,
+
+            purpose:"",
+
+            how:"",
+
+            aliases:[],
+
+            context:
+                learning.question,
+
+            created:
+                Date.now(),
+
+            updated:
+                Date.now()
+
+        });
+
+    }
+
+
+    brain.memories.push({
+
+        id:Date.now()+1,
+
+        type:"learning",
+
+        text:
+            `Aprendi: ${learning.subject} = ${meaning}`,
+
+        created:
+            Date.now()
+
+    });
+
+
+    saveBrain();
+
+
+    const learnedTerm =
+        learning.subject;
+
+
+    learning = null;
+
+
+    return (
+        `Entendi. Aprendi que "${learnedTerm}" significa ${meaning}.`
+    );
+
+}
+
+
+/* =========================================================
+   MEMÓRIA EXPLÍCITA
+========================================================= */
+
+function saveMemory(text){
+
+    brain.memories.push({
+
+        id:Date.now(),
+
+        type:"user",
+
+        text,
+
+        created:
+            Date.now()
+
+    });
+
+
+    saveBrain();
+
+}
+
+
+/* =========================================================
+   COMANDOS
+========================================================= */
+
+function commandResult(text){
+
+    const t =
+        normalize(text);
+
+
+    if(
+        /^(oi|ola|bom dia|boa tarde|boa noite)$/
+            .test(t)
+    ){
+
+        return {
+            answer:
+                `Olá${config.name ? ", "+config.name : ""}. Eu sou o TaiLos. Estou pronto.`
+        };
+
+    }
+
+
+    if(
+        t === "quem e voce" ||
+        t === "quem e voce?"
+    ){
+
+        return {
+            answer:
+                "Eu sou o TaiLos V7.1, um agente pessoal com memória local. Nesta versão, prefiro dizer que não sei a tentar adivinhar."
+        };
+
+    }
+
+
+    if(
+        t === "o que voce pode fazer" ||
+        t === "o que voce pode fazer?"
+    ){
+
+        return {
+            answer:
+                "Posso conversar, aprender conceitos que você me ensina, guardar memórias, responder usando o que aprendi, falar minhas respostas, ouvir pelo microfone quando o navegador permitir e executar alguns comandos simples."
+        };
+
+    }
+
+
+    if(
+        t === "o que voce sabe" ||
+        t === "o que voce sabe?"
+    ){
+
+        if(
+            brain.concepts.length === 0
+        ){
+
+            return {
+                answer:
+                    "Ainda não aprendi nenhum conceito. Você pode me ensinar, por exemplo: 'O que é Terius?' e depois me explicar."
+            };
+
+        }
+
+
+        const list =
+            brain.concepts
+                .slice(-10)
+                .map(
+                    c => c.term
+                )
+                .join(", ");
+
+
+        return {
+            answer:
+                `Atualmente conheço ${brain.concepts.length} conceito(s). Alguns são: ${list}.`
+        };
+
+    }
+
+
+    if(
+        t === "o que voce lembra" ||
+        t === "o que voce lembra?"
+    ){
+
+        if(
+            brain.memories.length === 0
+        ){
+
+            return {
+                answer:
+                    "Minha memória ainda está vazia."
+            };
+
+        }
+
+
+        const last =
+            brain.memories
+                .slice(-5)
+                .map(
+                    m => m.text
+                )
+                .join(" | ");
+
+
+        return {
+            answer:
+                `Lembro destas informações recentes: ${last}`
+        };
+
+    }
+
+
+    const nameMatch =
+        text.match(
+            /^(?:meu nome é|meu nome e|eu me chamo|me chamo)\s+(.+)$/i
+        );
+
+
+    if(nameMatch){
+
+        config.name =
+            nameMatch[1].trim();
+
+        saveBrain();
+
+
+        return {
+            answer:
+                `Entendido. Vou lembrar que seu nome é ${config.name}.`
+        };
+
+    }
+
+
+    const rememberMatch =
+        text.match(
+            /^(?:lembre que|guarde que|lembre-se que)\s+(.+)$/i
+        );
+
+
+    if(rememberMatch){
+
+        saveMemory(
+            rememberMatch[1].trim()
+        );
+
+
+        return {
+            answer:
+                "Guardado na memória local."
+        };
+
+    }
+
+
+    if(
+        t === "limpar conversa"
+    ){
+
+        chat.innerHTML = "";
+
+        return {
+            answer:
+                "Conversa visual limpa. A memória continua preservada."
+        };
+
+    }
+
+
+    return null;
+
+}
+
+
+/* =========================================================
+   CALCULADORA
+========================================================= */
+
+function calculate(text){
+
+    const match =
+        text.match(
+            /^(?:quanto é|quanto e|calcule|calcular)\s+(.+)$/i
+        );
+
+
+    if(!match)
+        return null;
+
+
+    let expression =
+        match[1]
+            .replace(/,/g,".")
+            .replace(/[^0-9+\-*/().%\s]/g,"")
+            .trim();
+
+
+    if(!expression)
+        return null;
+
+
+    /*
+        Segurança básica:
+        não permitimos letras ou chamadas.
+    */
+
+    if(
+        /[a-z]/i.test(expression)
+    )
+        return null;
+
+
+    try{
+
+        const result =
+            Function(
+                `"use strict"; return (${expression})`
+            )();
+
+
+        if(
+            typeof result !== "number" ||
+            !Number.isFinite(result)
+        )
+            return null;
+
+
+        return result;
+
+    }catch{
+
+        return null;
+
+    }
+
+}
+
+
+/* =========================================================
+   PROCESSAMENTO PRINCIPAL
+========================================================= */
+
+async function think(text){
+
+    /*
+        1. Se estamos aprendendo,
+        a próxima mensagem é o significado.
+    */
+
+    if(learning){
+
+        return {
+            answer:
+                learnFromUser(text),
+            learned:true
+        };
+
+    }
+
+
+    /*
+        2. Comandos básicos.
+    */
+
+    const command =
+        commandResult(text);
+
+
+    if(command){
+
+        brain.commands++;
+
+        saveBrain();
+
+        return command;
+
+    }
+
+
+    /*
+        3. Calculadora.
+    */
+
+    const calculation =
+        calculate(text);
+
+
+    if(calculation !== null){
+
+        brain.commands++;
+
+        saveBrain();
+
+
+        return {
+            answer:
+                `O resultado é ${calculation}.`,
+            extra:
+                `
+                <div class="tool">
+                    <strong>CALCULADORA</strong>
+                    <span>
+                        ${escapeHTML(text)}
+                        = ${calculation}
+                    </span>
+                </div>
+                `
+        };
+
+    }
+
+
+    /*
+        4. Conhecimento.
+    */
+
+    const knowledge =
+        searchConcept(text);
+
+
+    if(knowledge.found){
+
+        const answer =
+            buildAnswer(
+                knowledge
+            );
+
+
+        brain.memories.push({
+
+            id:Date.now(),
+
+            type:"knowledge-use",
+
+            text:
+                `Pergunta respondida usando ${knowledge.concept.term}`,
+
+            created:
+                Date.now()
+
+        });
+
+
+        saveBrain();
+
+
+        return {
+            answer,
+            extra:
+                `
+                <div class="reason">
+                    Conceito identificado:
+                    <b>${escapeHTML(
+                        knowledge.concept.term
+                    )}</b>
+                    <br>
+                    Correspondência exata.
+                </div>
+                `
+        };
+
+    }
+
+
+    /*
+        5. Se não sabe,
+        NÃO inventa.
+    */
+
+    startLearning(text);
+
+
+    return {
+        answer:
+            `Eu ainda não sei o que "${learning.subject}" significa. Você pode me ensinar?`,
+        learning:true
+    };
+
+}
+
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+async function process(text){
+
+    text =
+        String(text || "").trim();
+
+
+    if(!text)
+        return;
+
+
+    addMessage(
+        text,
+        "user"
+    );
+
+
+    input.value = "";
+
+
+    setState(
+        "processando",
+        "analisando sua mensagem"
+    );
+
+
+    await sleep(120);
+
+
+    try{
+
+        const result =
+            await think(text);
+
+
+        if(
+            result &&
+            result.answer
+        ){
+
+            if(result.learned){
+
+                setState(
+                    "aprendendo",
+                    "novo conhecimento salvo"
+                );
+
+            }
+
+
+            addMessage(
+                result.answer,
+                "ai",
+                result.extra || (
+                    result.learning
+                        ? `<div class="badge">MODO APRENDIZADO</div>`
+                        : ""
+                )
+            );
+
+
+            speak(
+                result.answer
+            );
+
+
+        }else{
+
+            addMessage(
+                "Não consegui produzir uma resposta.",
+                "ai"
+            );
+
+        }
+
+    }catch(error){
+
+        console.error(
+            "TaiLos error:",
+            error
+        );
+
+
+        addMessage(
+            "Ocorreu um erro interno, mas minha memória foi preservada. Tente novamente.",
+            "ai"
+        );
+
+    }
+
+
+    setState(
+        "aguardando",
+        "pronto para a próxima mensagem"
+    );
+
+}
+
+
+/* =========================================================
+   CHAT
+========================================================= */
+
+function addMessage(
+    text,
+    role,
+    extra=""
+){
+
+    const element =
+        document.createElement(
+            "div"
+        );
+
+
+    element.className =
+        "msg " + role;
+
+
+    element.innerHTML = `
+
+        <span class="label">
+            ${role === "ai" ? "TAILOS" : "VOCÊ"}
+        </span>
+
+        ${escapeHTML(text)}
+
+        ${extra}
+
+    `;
+
+
+    chat.appendChild(
+        element
+    );
+
+
+    brain.conversations.push({
+
+        role,
+
+        text,
+
+        created:
+            Date.now()
+
+    });
+
+
+    /*
+        Não contamos a conversa como memória.
+        Apenas como interação.
+    */
+
+    brain.interactions++;
+
+
+    if(
+        brain.conversations.length > 300
+    ){
+
+        brain.conversations =
+            brain.conversations.slice(-300);
+
+    }
+
+
+    saveBrain();
+
+
+    requestAnimationFrame(
+        () => {
+
+            main.scrollTo({
+
+                top:
+                    main.scrollHeight,
+
+                behavior:
+                    "smooth"
+
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   ESTADO
+========================================================= */
+
+function setState(
+    value,
+    description=""
+){
+
+    state.textContent =
+        value;
+
+    substate.textContent =
+        description ||
+        "pronto";
+
+    orb.classList.remove(
+        "listening",
+        "processing",
+        "speaking",
+        "learning"
+    );
+
+
+    if(value === "ouvindo")
+        orb.classList.add(
+            "listening"
+        );
+
+
+    if(value === "processando")
+        orb.classList.add(
+            "processing"
+        );
+
+
+    if(value === "falando")
+        orb.classList.add(
+            "speaking"
+        );
+
+
+    if(value === "aprendendo")
+        orb.classList.add(
+            "learning"
+        );
+
+}
+
+
+/* =========================================================
+   VOZ
+========================================================= */
+
+function speak(text){
+
+    if(
+        !("speechSynthesis" in window)
+    )
+        return;
+
+
+    try{
+
+        speechSynthesis.cancel();
+
+
+        const utterance =
+            new SpeechSynthesisUtterance(
+                text
+            );
+
+
+        utterance.lang =
+            "pt-BR";
+
+
+        utterance.rate =
+            Number(
+                config.voiceRate || 1
+            );
+
+
+        utterance.pitch =
+            1;
+
+
+        utterance.onstart =
+            () => {
+
+                setState(
+                    "falando",
+                    "reproduzindo resposta"
+                );
+
+            };
+
+
+        utterance.onend =
+            () => {
+
+                setState(
+                    "aguardando",
+                    "pronto para a próxima mensagem"
+                );
+
+            };
+
+
+        utterance.onerror =
+            () => {
+
+                setState(
+                    "aguardando",
+                    "voz indisponível — texto continua funcionando"
+                );
+
+            };
+
+
+        speechSynthesis.speak(
+            utterance
+        );
+
+    }catch(error){
+
+        console.warn(
+            "Speech synthesis:",
+            error
+        );
+
+        setState(
+            "aguardando",
+            "voz indisponível"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RECONHECIMENTO
+========================================================= */
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition = null;
+let listening = false;
+
+
+if(SpeechRecognition){
+
+    try{
+
+        recognition =
+            new SpeechRecognition();
+
+
+        recognition.lang =
+            "pt-BR";
+
+
+        recognition.continuous =
+            false;
+
+
+        recognition.interimResults =
+            false;
+
+
+        recognition.maxAlternatives =
+            1;
+
+
+        recognition.onstart =
+            () => {
+
+                listening = true;
+
+                mic.classList.add(
+                    "active"
+                );
+
+                mic.textContent =
+                    "■";
+
+                setState(
+                    "ouvindo",
+                    "fale agora"
+                );
+
+            };
+
+
+        recognition.onresult =
+            event => {
+
+                try{
+
+                    const result =
+                        event.results[0][0];
+
+
+                    const transcript =
+                        result.transcript;
+
+
+                    stopListening();
+
+
+                    input.value =
+                        transcript;
+
+
+                    process(
+                        transcript
+                    );
+
+                }catch(error){
+
+                    console.error(
+                        error
+                    );
+
+                    stopListening();
+
+                }
+
+            };
+
+
+        recognition.onerror =
+            event => {
+
+                console.warn(
+                    "Reconhecimento:",
+                    event.error
+                );
+
+
+                stopListening();
+
+
+                if(
+                    event.error ===
+                    "not-allowed"
+                ){
+
+                    toast(
+                        "Permissão do microfone negada."
+                    );
+
+                }else if(
+                    event.error ===
+                    "no-speech"
+                ){
+
+                    toast(
+                        "Não detectei fala."
+                    );
+
+                }else{
+
+                    toast(
+                        "Não foi possível usar o microfone."
+                    );
+
+                }
+
+            };
+
+
+        recognition.onend =
+            () => {
+
+                stopListening();
+
+            };
+
+    }catch(error){
+
+        console.warn(
+            "SpeechRecognition indisponível:",
+            error
+        );
+
+        recognition =
+            null;
+
+    }
+
+}
+
+
+/* =========================================================
+   START / STOP VOICE
+========================================================= */
+
+function startListening(){
+
+    if(!recognition){
+
+        toast(
+            "Reconhecimento de voz não está disponível neste navegador. Use o campo de texto."
+        );
+
+        return;
+
+    }
+
+
+    if(listening)
+        return;
+
+
+    try{
+
+        recognition.start();
+
+    }catch(error){
+
+        console.warn(
+            "recognition.start:",
+            error
+        );
+
+    }
+
+}
+
+
+function stopListening(){
+
+    listening = false;
+
+    mic.classList.remove(
+        "active"
+    );
+
+    mic.textContent =
+        "🎙️";
+
+}
+
+
+/* =========================================================
+   PAINEL
+========================================================= */
+
+settingsBtn.onclick =
+    () => {
+
+        panel.classList.add(
+            "open"
+        );
+
+        overlay.classList.add(
+            "open"
+        );
+
+    };
+
+
+overlay.onclick =
+    closePanel;
+
+
+function closePanel(){
+
+    panel.classList.remove(
+        "open"
+    );
+
+    overlay.classList.remove(
+        "open"
+    );
+
+}
+
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+userName.value =
+    config.name || "";
+
+voiceRate.value =
+    config.voiceRate || "1";
+
+
+userName.addEventListener(
+    "change",
+    () => {
+
+        config.name =
+            userName.value.trim();
+
+        saveBrain();
+
+    }
+);
+
+
+voiceRate.addEventListener(
+    "change",
+    () => {
+
+        config.voiceRate =
+            voiceRate.value;
+
+        saveBrain();
+
+    }
+);
+
+
+/* =========================================================
+   KNOWLEDGE VIEW
+========================================================= */
+
+function showKnowledge(){
+
+    closePanel();
+
+
+    const concepts =
+        brain.concepts
+            .slice()
+            .reverse();
+
+
+    if(
+        concepts.length === 0
+    ){
+
+        addMessage(
+            "Ainda não aprendi nenhum conceito.",
+            "ai"
+        );
+
+        return;
+
+    }
+
+
+    const html =
+        concepts
+            .slice(0,30)
+            .map(
+                c => `
+
+                <div class="item">
+
+                    <strong>
+                        ${escapeHTML(c.term)}
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(c.meaning)}
+                    </span>
+
+                    ${
+                        c.context
+                        ?
+                        `<small>
+                            contexto:
+                            ${escapeHTML(c.context)}
+                        </small>`
+                        :
+                        ""
+                    }
+
+                </div>
+
+                `
+            )
+            .join("");
+
+
+    addMessage(
+        "Estes são meus conhecimentos armazenados:",
+        "ai",
+        html
+    );
+
+}
+
+
+/* =========================================================
+   MEMORIES
+========================================================= */
+
+function showMemories(){
+
+    closePanel();
+
+
+    if(
+        brain.memories.length === 0
+    ){
+
+        addMessage(
+            "Minha memória está vazia.",
+            "ai"
+        );
+
+        return;
+
+    }
+
+
+    const html =
+        brain.memories
+            .slice()
+            .reverse()
+            .slice(0,30)
+            .map(
+                memory => `
+
+                <div class="item">
+
+                    <strong>
+                        ${escapeHTML(memory.type)}
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(memory.text)}
+                    </span>
+
+                </div>
+
+                `
+            )
+            .join("");
+
+
+    addMessage(
+        "Estas são algumas das minhas memórias:",
+        "ai",
+        html
+    );
+
+}
+
+
+/* =========================================================
+   CORRECTIONS
+========================================================= */
+
+function showCorrections(){
+
+    closePanel();
+
+
+    if(
+        brain.corrections.length === 0
+    ){
+
+        addMessage(
+            "Ainda não tenho correções registradas.",
+            "ai"
+        );
+
+        return;
+
+    }
+
+
+    const html =
+        brain.corrections
+            .slice()
+            .reverse()
+            .slice(0,30)
+            .map(
+                correction => `
+
+                <div class="item">
+
+                    <strong>
+                        CORREÇÃO
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(
+                            correction.text
+                        )}
+                    </span>
+
+                </div>
+
+                `
+            )
+            .join("");
+
+
+    addMessage(
+        "Correções registradas:",
+        "ai",
+        html
+    );
+
+}
+
+
+/* =========================================================
+   VOICE INFO
+========================================================= */
+
+function voiceInfo(){
+
+    closePanel();
+
+
+    if(!recognition){
+
+        addMessage(
+            "O reconhecimento de voz não está disponível neste navegador. O restante do TaiLos continua funcionando normalmente pelo texto.",
+            "ai",
+            `<div class="badge">TEXTO DISPONÍVEL</div>`
+        );
+
+        return;
+
+    }
+
+
+    addMessage(
+        "O reconhecimento de voz está disponível neste navegador. Toque no microfone e fale.",
+        "ai",
+        `<div class="badge">MICROFONE DISPONÍVEL</div>`
+    );
+
+}
+
+
+function testVoice(){
+
+    closePanel();
+
+    speak(
+        "Olá. Eu sou o TaiLos. Minha voz está funcionando."
+    );
+
+}
+
+
+/* =========================================================
+   EXPORT
+========================================================= */
+
+function exportBrain(){
+
+    const data = {
+
+        app:
+            "TaiLos",
+
+        version:
+            "7.1",
+
+        exportedAt:
+            new Date().toISOString(),
+
+        brain,
+
+        config
+
+    };
+
+
+    const blob =
+        new Blob(
+            [
+                JSON.stringify(
+                    data,
+                    null,
+                    2
+                )
+            ],
+            {
+                type:
+                    "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(
+            blob
+        );
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        url;
+
+
+    link.download =
+        "tailos-v7.1-brain.json";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    link.remove();
+
+
+    URL.revokeObjectURL(
+        url
+    );
+
+
+    toast(
+        "Cérebro exportado."
+    );
+
+}
+
+
+/* =========================================================
+   IMPORT
+========================================================= */
+
+file.addEventListener(
+    "change",
+    event => {
+
+        const selected =
+            event.target.files[0];
+
+
+        if(!selected)
+            return;
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            () => {
+
+                try{
+
+                    const data =
+                        JSON.parse(
+                            reader.result
+                        );
+
+
+                    if(
+                        !data.brain
+                    ){
+
+                        throw new Error(
+                            "Arquivo sem cérebro"
+                        );
+
+                    }
+
+
+                    brain = {
+
+                        ...createBrain(),
+
+                        ...data.brain
+
+                    };
+
+
+                    config = {
+
+                        ...config,
+
+                        ...(data.config || {})
+
+                    };
+
+
+                    saveBrain();
+
+
+                    userName.value =
+                        config.name || "";
+
+                    voiceRate.value =
+                        config.voiceRate || "1";
+
+
+                    toast(
+                        "Cérebro importado."
+                    );
+
+
+                }catch(error){
+
+                    console.error(
+                        error
+                    );
+
+
+                    toast(
+                        "Arquivo inválido."
+                    );
+
+                }
+
+            };
+
+
+        reader.readAsText(
+            selected
+        );
+
+    }
+);
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetBrain(){
+
+    const confirmed =
+        confirm(
+            "Tem certeza que deseja apagar o cérebro do TaiLos?"
+        );
+
+
+    if(!confirmed)
+        return;
+
+
+    brain =
+        createBrain();
+
+
+    config = {
+
+        name:"",
+        voiceRate:"1"
+
+    };
+
+
+    localStorage.removeItem(
+        BRAIN_KEY
+    );
+
+
+    localStorage.removeItem(
+        CONFIG_KEY
+    );
+
+
+    userName.value = "";
+
+    voiceRate.value = "1";
+
+
+    saveBrain();
+
+
+    chat.innerHTML = "";
+
+
+    addMessage(
+        "Meu cérebro foi reiniciado. Estou pronto para aprender novamente.",
+        "ai"
+    );
+
+
+    closePanel();
+
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+send.addEventListener(
+    "click",
+    () => {
+
+        process(
+            input.value
+        );
+
+    }
+);
+
+
+input.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter"
+        ){
+
+            event.preventDefault();
+
+            process(
+                input.value
+            );
+
+        }
+
+    }
+);
+
+
+mic.addEventListener(
+    "click",
+    () => {
+
+        if(listening){
+
+            try{
+
+                recognition.stop();
+
+            }catch{}
+
+            stopListening();
+
+        }else{
+
+            startListening();
+
+        }
+
+    }
+);
+
+
+orb.addEventListener(
+    "click",
+    () => {
+
+        if(listening){
+
+            try{
+
+                recognition.stop();
+
+            }catch{}
+
+            stopListening();
+
+        }else{
+
+            startListening();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+updateStats();
+
+
+setTimeout(
+    () => {
+
+        addMessage(
+            `TaiLos V7.1 online${config.name ? ", "+config.name : ""}. Agora o sistema está funcionando primeiro pelo texto: se eu souber um conceito, respondo; se não souber, pergunto o significado e aprendo.`,
+            "ai",
+            `<div class="badge">
+                MEMÓRIA CONTEXTUAL ATIVA
+            </div>`
+        );
+
+    },
+    300
+);
+
+</script>
+
+</body>
+</html>
+```
